@@ -63,23 +63,44 @@ The nodes key above is an array of the below dicts.
 | --- | --- |
 | **Required** | |
 | name | **String**<br/>Name of the node. Must be unique.
-| frame | **String**<br/>Accepted values are: eci, phys, or kep.<br/>Specifies the frame of reference used to initialize the position of the node. The positional elements of the specified frame must then be provided, listed below. |
-| **Positional elements** | |
-| px | **Number**<br/>X Position in ECI.<br/>Must be provided if eci is specified as the frame. |
-| py | **Number**<br/>Y Position in ECI.<br/>Must be provided if eci is specified as the frame. |
-| pz | **Number**<br/>Z Position in ECI.<br/>Must be provided if eci is specified as the frame. |
-| vx | **Number**<br/>X Velocity in ECI.<br/>Must be provided if eci is specified as the frame. |
-| vy | **Number**<br/>Y Velocity in ECI.<br/>Must be provided if eci is specified as the frame. |
-| vz | **Number**<br/>Z Velocity in ECI.<br/>Must be provided if eci is specified as the frame. |
-| lat | **Number**<br/>Latitude in radians.<br/>Must be provided if phys is specified as the frame. |
-| lon | **Number**<br/>Latitude in radians.<br/>Must be provided if phys is specified as the frame. |
-| alt | **Number**<br/>Altitude in meters.<br/>Must be provided if phys is specified as the frame. |
-| angle | **Number**<br/>Angle of the orbit in radians.<br/>Must be provided if phys is specified as the frame. |
-| ea | **Number**<br/>Eccentric anomaly.<br/>Must be provided if kep is specified as the frame. |
-| inc | **Number**<br/>Orbital inclination (i) in radians.<br/>Must be provided if kep is specified as the frame. |
-| ap | **Number**<br/>Argument of perigee (ω).<br/>Must be provided if kep is specified as the frame. |
-| raan | **Number**<br/>Right ascension of the ascending node (Ω) in radians.<br/>Must be provided if kep is specified as the frame. |
-| ecc | **Number**<br/>Eccentricity (e).<br/>Must be provided if kep is specified as the frame. |
-| sma | **Number**<br/>Semi-major axis (a) in meters.<br/>Must be provided if kep is specified as the frame. |
+| _frame_ | **Dict**<br/>_frame_ is the frame of reference used to initialize the position of the node.<br/>Accepted values for _frame_ are: eci, phys, kep<br/>The elements inside _frame_ are defined in <a href="#frame">this</a> table. |
 | **Optional** | |
-| utc | **Number**<br/>Timestamp of the data for this node.<br/>If this is not equal to the start time of the simulation, the simulator will back or forward-propagate this node to match the start time.<br/><br/>If not provided, then it will be defaulted to the simulation start time. |
+| utc | **Number**<br/>Timestamp of the data for this node.<br/>If this is not equal to the start time of the simulation, the simulator will back or forward-propagate this node to match the start time.<br/><br/>Default: simulation start time. |
+| shape | **String**<br/>The type of the satellite. To be documented. <br/>Defaults: U3, a 3U cubesat. |
+| force | **String**<br/>The type of the satellite. To be documented. <br/>Defaults: U3, a 3U cubesat. |
+
+Format for _frame_, a dict containing key/values as documented in this table.
+<a name="frame" />
+| Key | Value |
+| --- | --- |
+| **eci** | Key/values below must be included if _frame_ is "eci". |
+| px | **Number**<br/>X Position in meters. |
+| py | **Number**<br/>Y Position in meters. |
+| pz | **Number**<br/>Z Position in meters. |
+| vx | **Number**<br/>X Velocity in meters. |
+| vy | **Number**<br/>Y Velocity in meters. |
+| vz | **Number**<br/>Z Velocity in meters. |
+| **phys** | Key/values below must be included if _frame_ is "phys". |
+| lat | **Number**<br/>Latitude in radians. |
+| lon | **Number**<br/>Latitude in radians.|
+| alt | **Number**<br/>Altitude in meters. |
+| angle | **Number**<br/>Angle of the orbit in radians. |
+| **kep** |  Key/values below must be included if _frame_ is "kep". |
+| ea | **Number**<br/>Eccentric anomaly. |
+| inc | **Number**<br/>Orbital inclination (i) in radians. |
+| ap | **Number**<br/>Argument of perigee (ω). |
+| raan | **Number**<br/>Right ascension of the ascending node (Ω) in radians. |
+| ecc | **Number**<br/>Eccentricity (e). |
+| sma | **Number**<br/>Semi-major axis (a) in meters.  |
+
+
+These are the available telem keys to return.
+
+| Telem Key | Returns |
+| --- | --- |
+| poseci | Returns position of node in ECI in a dict "eci" containing keys: px, py, pz |
+| veleci | Returns velocity of node in ECI in a dict "eci" containing keys: vx, vy, vz |
+| acceci | Returns acceleration of node in ECI in a dict "eci" containing keys: ax, ay, az |
+| atteci | Returns attitude of node in ECI in a dict "eci" containing keys: qx, qy, qz, qw |
+| posphys | Returns position of node in PHYS in a dict "phys" containing keys: lat, lon, alt |
+| poskep | Returns position of node in Keplerian elements in a dict "kep" containing keys: ea, inc, ap, raan, ecc, sma |
