@@ -54,7 +54,7 @@ These must be provided.
 | simdt | **Number**<br/>The simulation time step in seconds. A snapshot of the nodes' current telemetry will be output for every simdt timestep. |
 | end   | **Number**<br/>End time of simulation (in MJD).<br/>Exactly one of either end or runcount must be provided. |
 | runcount   | **Number**<br/>Number of time steps the propagator will be run for. The total runtime of the simulation will thus be simdt*runcount seconds.<br/>Exactly one of either end or runcount must be provided. |
-| telem | **String**<br/>A comma-separated list of telem values to include for each node in the returned JSON. See <a href="#telem">this</a> table for accepted values. |
+| telem | **Array**<br/>A list of string telem values to include for each node in the returned JSON. See <a href="#telem">this</a> table for accepted values. |
 | nodes   | **String**<br/>An array of nodes with initial conditions, see <a href="#telem">this</a> table. |
 
 The nodes key above is an array of the below dicts.
